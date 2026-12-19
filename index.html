@@ -1,0 +1,517 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pranay Gupta — Software Engineer</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let theme;
+      try {
+        theme = localStorage.getItem('pranay-theme');
+      } catch (_) {}
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-ready');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2eee5; --surface: #faf7ef; --ink: #25251f; --muted: #5d594e;
+      --line: #d3c9b8; --accent: #99401f; --wash: #e8ddca; --shadow: #44331c20;
+      --crease: 91, 73, 46; --highlight: 153, 64, 31;
+      --serif: 'Fraunces', Georgia, serif; --mono: 'JetBrains Mono', Consolas, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #1c1c19; --surface: #26251f; --ink: #f1eadd; --muted: #c1b8a8;
+      --line: #48453a; --accent: #f08b60; --wash: #383126; --shadow: #00000038;
+      --crease: 218, 198, 164; --highlight: 240, 139, 96;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    #creases { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .shell { position: relative; z-index: 1; width: min(1120px, calc(100% - 80px)); margin: 0 auto; }
+    header { min-height: 94px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+    .brand, .header-actions { display: flex; align-items: center; gap: 12px; }
+    .mark { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font: 600 15px var(--serif); letter-spacing: -.07em; }
+    .label, .eyebrow, .folio, .skill-index, .diagram-caption, footer, kbd, .command-hint { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .label, .folio, footer { color: var(--muted); }
+    .pill { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 30px; padding: 9px 13px; font-size: 12px; min-height: 40px; }
+    .pill svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    [data-theme="light"] .moon, [data-theme="dark"] .sun { display: none; }
+    kbd { text-transform: none; letter-spacing: 0; font-size: 10px; color: var(--muted); }
+    main { padding: 62px 0 36px; }
+    .hero { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 42px; align-items: center; }
+    .eyebrow { color: var(--accent); display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .eyebrow::before { content: ''; width: 25px; height: 1px; background: currentColor; }
+    h1 { font: 400 clamp(62px, 8.3vw, 116px)/.94 var(--serif); letter-spacing: -.065em; margin: 24px 0 22px; }
+    h1 span { display: block; }
+    .role { font-size: clamp(20px, 2.5vw, 30px); margin: 0; letter-spacing: -.035em; }
+    .intro { color: var(--muted); line-height: 1.65; max-width: 385px; margin: 17px 0 0; font-size: 15px; }
+    .contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+    .contact-link, .contact-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); color: var(--ink); font-size: 12px; text-decoration: none; }
+    .contact-link.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+    .contact-link:hover, .contact-copy:hover { border-color: var(--accent); }
+    .contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .copy-feedback { color: var(--muted); font: 11px var(--mono); }
+    .art { position: relative; background: var(--wash); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; box-shadow: 0 14px 30px var(--shadow); aspect-ratio: 1.18; display: grid; place-items: center; transform-style: preserve-3d; }
+    .art::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 26px 26px; opacity: .42; mask-image: radial-gradient(ellipse, black 20%, transparent 85%); }
+    .diagram { width: 88%; height: 88%; position: relative; overflow: visible; }
+    .orbit { fill: none; stroke: var(--muted); stroke-width: 1; opacity: .65; }
+    .accent-stroke { stroke: var(--accent); }
+    .diagram-caption { position: absolute; bottom: 13px; left: 15px; right: 15px; display: flex; justify-content: space-between; color: var(--muted); font-size: 9px; }
+    .skills { margin-top: 54px; border-top: 1px solid var(--ink); padding-top: 20px; scroll-margin-top: 20px; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    h2 { font: 400 28px var(--serif); letter-spacing: -.045em; margin: 0; }
+    .folio { font-size: 10px; }
+    .skill-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .skill { text-align: left; border: 1px solid var(--line); background: var(--surface); min-width: 0; border-radius: 5px; padding: 17px 18px; transition: border-color .25s, background .25s, box-shadow .25s; }
+    .skill[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
+    .skill-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: var(--muted); }
+    .skill[aria-pressed="true"] .skill-top { color: var(--accent); }
+    .skill-icon { width: 24px; height: 24px; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .skill-name { font-weight: 600; font-size: clamp(15px, 1.7vw, 20px); letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .detail { min-height: 46px; margin-top: 13px; padding: 11px 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 24px; display: flex; justify-content: space-between; font-size: 10px; }
+    /* A folded sheet covers the page only while the opening plays. */
+    .opening { display: none; position: fixed; inset: 0; z-index: 5; background: var(--paper); place-items: center; overflow: hidden; cursor: pointer; }
+    .intro-ready .opening { display: grid; }
+    .sheet { width: min(680px, 86vw); height: min(390px, 65vh); position: relative; perspective: 900px; }
+    .panels { position: absolute; inset: 0; display: flex; transform-style: preserve-3d; }
+    .panel { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface); transform-origin: left center; backface-visibility: hidden; }
+    .panel:nth-child(even) { background: var(--wash); transform-origin: right center; }
+    .opening-name { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; pointer-events: none; color: var(--ink); font: 400 clamp(48px, 10vw, 106px)/.95 var(--serif); letter-spacing: -.065em; }
+    .name-mask { overflow: hidden; padding: .05em .1em; }
+    .name-mask span { display: block; }
+    .skip-note { position: absolute; bottom: 24px; color: var(--muted); font: 11px var(--mono); }
+    dialog { width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); box-shadow: 0 18px 55px var(--shadow); }
+    dialog::backdrop { background: #17140f70; }
+    .command-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .command-header h2 { font-size: 22px; }
+    .close { border: 0; background: transparent; color: var(--muted); padding: 6px; }
+    #command-search { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; padding: 11px; }
+    .commands { list-style: none; margin: 12px 0 0; padding: 0; }
+    .commands button { display: block; width: 100%; text-align: left; border: 1px solid transparent; border-radius: 4px; padding: 11px 9px; background: transparent; }
+    .commands button.active { border-color: var(--accent); background: var(--wash); }
+    .command-hint { color: var(--muted); font-size: 10px; margin: 14px 0 0; }
+    .status { position: fixed; bottom: 16px; right: 16px; z-index: 4; background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; border-radius: 5px; }
+    .status:empty { display: none; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { z-index: 2; }
+    ::view-transition-old(root) { z-index: 1; }
+    @media (max-width: 800px) {
+      .shell { width: calc(100% - 48px); }
+      .hero { gap: 22px; }
+      .skill { padding: 14px 12px; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: calc(100% - 36px); }
+      header { min-height: 70px; }
+      .brand, .header-actions { gap: 7px; }
+      .brand .label, .command-key { display: none; }
+      main { padding-top: 32px; }
+      .hero { grid-template-columns: minmax(0,1fr); gap: 24px; }
+      h1 { font-size: clamp(58px, 16vw, 88px); margin: 18px 0; }
+      .art { aspect-ratio: 1.45; }
+      .skills { margin-top: 32px; }
+      .skill-list { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      .skill { display: flex; align-items: center; gap: 14px; }
+      .skill-top { margin: 0; gap: 9px; }
+      .skill-name { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .opening { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="creases" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="mark" aria-hidden="true">PG</div><span class="label">Personal profile</span></div>
+      <div class="header-actions">
+        <button class="pill" id="open-commands" type="button" aria-haspopup="dialog" aria-label="Open command palette">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="command-key"><kbd>Ctrl / ⌘ K</kbd></span>
+        </button>
+        <button class="pill" id="theme" type="button">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></svg>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="name">
+        <div class="hero-copy">
+          <div class="eyebrow">AveFold application</div>
+          <h1 id="name"><span>Pranay</span><span>Gupta</span></h1>
+          <p class="role">Software Engineer</p>
+          <p class="intro">Building thoughtful software across APIs, web interfaces and connected data.</p>
+          <div class="contacts" aria-label="Contact links">
+            <a class="contact-link primary" href="mailto:pranaygupta585@gmail.com">Email me ↗</a>
+            <button class="contact-copy" id="copy-email" type="button">Copy email</button>
+            <a class="contact-link" href="https://github.com/Pranay2603" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="contact-link" href="https://www.linkedin.com/in/pranay-gupta-11aab4293/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <span class="copy-feedback" id="copy-feedback" role="status"></span>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg class="diagram" viewBox="0 0 420 320">
+            <g transform="translate(210 151)">
+              <g class="rings">
+                <ellipse class="orbit" rx="143" ry="47" transform="rotate(-30)"/>
+                <ellipse class="orbit" rx="143" ry="47" transform="rotate(30)"/>
+                <ellipse class="orbit accent-stroke" rx="143" ry="47" transform="rotate(90)"/>
+                <circle class="orbit" r="105" stroke-dasharray="2 5"/>
+                <circle class="orbit" r="126" opacity=".35"/>
+                <circle cx="-112" cy="62" r="5" fill="var(--accent)"/>
+                <circle cx="108" cy="-65" r="4" fill="var(--accent)"/>
+              </g>
+              <path d="M-30 -17 0 -34 30 -17 30 17 0 34 -30 17Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+              <path d="M-30 -17 0 0 30 -17 M0 0V34" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+            </g>
+          </svg>
+          <div class="diagram-caption"><span>Fig. 01</span><span>Connected systems</span></div>
+        </div>
+      </section>
+      <section class="skills" id="skills" aria-labelledby="skills-title" tabindex="-1">
+        <div class="section-heading"><h2 id="skills-title">Technical toolkit</h2><span class="folio">03 disciplines</span></div>
+        <div class="skill-list">
+          <button class="skill" type="button" aria-pressed="true" data-detail="Backend services and API development with Python and FastAPI.">
+            <span class="skill-top"><span class="skill-index">01</span><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg></span>
+            <span class="skill-name">Python &amp; FastAPI</span>
+          </button>
+          <button class="skill" type="button" aria-pressed="false" data-detail="Type-safe services and responsive interfaces with TypeScript, NestJS and React.">
+            <span class="skill-top"><span class="skill-index">02</span><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h2"/></svg></span>
+            <span class="skill-name">TypeScript/NestJS/React</span>
+          </button>
+          <button class="skill" type="button" aria-pressed="false" data-detail="Retrieval-augmented generation and graph databases for connected information.">
+            <span class="skill-top"><span class="skill-index">03</span><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5m-7 7 7 5"/></svg></span>
+            <span class="skill-name">RAG &amp; graph databases</span>
+          </button>
+        </div>
+        <div class="detail" id="detail" aria-live="polite">Backend services and API development with Python and FastAPI.</div>
+      </section>
+    </main>
+    <footer><span>Pranay Gupta</span><span>Profile / 01</span></footer>
+  </div>
+  <div class="opening" aria-hidden="true">
+    <div class="sheet">
+      <div class="panels"><div class="panel"></div><div class="panel"></div><div class="panel"></div><div class="panel"></div></div>
+      <div class="opening-name"><div class="name-mask"><span>Pranay</span></div><div class="name-mask"><span>Gupta</span></div></div>
+    </div>
+    <div class="skip-note">Click or press any key to skip</div>
+  </div>
+  <dialog id="palette" aria-labelledby="palette-title">
+    <div class="command-header"><h2 id="palette-title">Commands</h2><button class="close" type="button" id="close-commands" aria-label="Close commands">Esc ×</button></div>
+    <input id="command-search" type="search" placeholder="Find a command…" autocomplete="off" aria-label="Find a command">
+    <ul class="commands">
+      <li><button type="button" data-command="email">Copy email · pranaygupta585@gmail.com</button></li>
+      <li><button type="button" data-command="theme">Toggle theme</button></li>
+      <li><button type="button" data-command="skills">Jump to skills</button></li>
+    </ul>
+    <p class="command-hint" id="no-results" hidden>No matching commands</p>
+    <p class="command-hint">↑ ↓ navigate · Enter run · Esc close</p>
+  </dialog>
+  <div class="status" id="status" role="status"></div>
+  <script id="gsap-cdn" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const theme = document.getElementById('theme');
+      const label = document.getElementById('theme-label');
+      const canvas = document.getElementById('creases');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, frame = 0, last = 0, elapsed = 0;
+      let pointerX = -1000, pointerY = -1000, targetX = -1000, targetY = -1000;
+      let creaseColor, highlightColor;
+      function readColors() {
+        const css = getComputedStyle(root);
+        creaseColor = css.getPropertyValue('--crease').trim();
+        highlightColor = css.getPropertyValue('--highlight').trim();
+      }
+      function draw() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        const spacing = width < 600 ? 78 : 105;
+        const t = elapsed * .00022;
+        for (let i = -Math.ceil(height / spacing) - 2; i < Math.ceil(width / spacing) + 3; i++) {
+          const x = i * spacing + Math.sin(t + i * .8) * 12;
+          const midX = x + height * .28;
+          const midY = height * .5;
+          const distance = Math.hypot(midX - pointerX, midY - pointerY);
+          const influence = Math.max(0, 1 - distance / 260) * Math.max(-22, Math.min(22, pointerX - midX));
+          const bend = Math.sin(t * 1.3 + i) * 8 + influence;
+          ctx.beginPath();
+          ctx.moveTo(x, -20);
+          ctx.quadraticCurveTo(midX + bend, midY, x + height * .56, height + 20);
+          const accent = i % 7 === 0;
+          ctx.strokeStyle = 'rgba(' + (accent ? highlightColor : creaseColor) + ',' + (accent ? .16 : .10) + ')';
+          ctx.lineWidth = accent ? 1.2 : 1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x + 2, -20);
+          ctx.quadraticCurveTo(midX + bend + 2, midY, x + height * .56 + 2, height + 20);
+          ctx.strokeStyle = 'rgba(' + creaseColor + ',.035)';
+          ctx.stroke();
+        }
+      }
+      function resize() {
+        width = innerWidth;
+        height = innerHeight;
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        readColors();
+        draw();
+      }
+      function tick(now) {
+        if (document.hidden || reduced.matches) { frame = 0; last = 0; return; }
+        const delta = last ? Math.min(now - last, 40) : 0;
+        last = now;
+        elapsed += delta;
+        pointerX += (targetX - pointerX) * .08;
+        pointerY += (targetY - pointerY) * .08;
+        draw();
+        frame = requestAnimationFrame(tick);
+      }
+      function syncLoop() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        last = 0;
+        if (!document.hidden && !reduced.matches && ctx) frame = requestAnimationFrame(tick);
+        else draw();
+      }
+      function updateLabel() {
+        const next = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+        label.textContent = next;
+        theme.setAttribute('aria-label', 'Switch to ' + next.toLowerCase());
+      }
+      let transitioning = false;
+      function toggleTheme(event) {
+        if (transitioning) return;
+        const change = () => {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('pranay-theme', root.dataset.theme); } catch (_) {}
+          updateLabel();
+          readColors();
+          draw();
+        };
+        if (!document.startViewTransition || !root.animate || reduced.matches) { change(); return; }
+        const rect = theme.getBoundingClientRect();
+        const x = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+        const y = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        transitioning = true;
+        const transition = document.startViewTransition(change);
+        transition.ready.then(() => {
+          root.animate({clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)']},
+            {duration: 550, easing: 'ease-out', pseudoElement: '::view-transition-new(root)'});
+        }).catch(() => {});
+        transition.finished.catch(() => {}).finally(() => { transitioning = false; });
+      }
+      updateLabel();
+      theme.addEventListener('click', toggleTheme);
+      addEventListener('resize', resize);
+      addEventListener('pointermove', e => { targetX = e.clientX; targetY = e.clientY; }, {passive: true});
+      document.documentElement.addEventListener('pointerleave', () => { targetX = -1000; targetY = -1000; });
+      addEventListener('touchmove', e => {
+        if (e.touches.length) { targetX = e.touches[0].clientX; targetY = e.touches[0].clientY; }
+      }, {passive: true});
+      addEventListener('touchend', () => { targetX = -1000; targetY = -1000; }, {passive: true});
+      document.addEventListener('visibilitychange', syncLoop);
+      resize();
+      syncLoop();
+
+      const skills = [...document.querySelectorAll('.skill')];
+      const detail = document.getElementById('detail');
+      skills.forEach(skill => skill.addEventListener('click', () => {
+        if (skill.getAttribute('aria-pressed') === 'true') return;
+        skills.forEach(item => item.setAttribute('aria-pressed', String(item === skill)));
+        detail.textContent = skill.dataset.detail;
+        if (window.gsap && !reduced.matches) gsap.fromTo(detail, {opacity: .4, y: 4}, {opacity: 1, y: 0, duration: .25, overwrite: true});
+      }));
+
+      const art = document.querySelector('.art');
+      let tiltX = 0, tiltY = 0, goalX = 0, goalY = 0, tiltFrame = 0;
+      function tilt() {
+        tiltX += (goalX - tiltX) * .15;
+        tiltY += (goalY - tiltY) * .15;
+        art.style.transform = 'perspective(900px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
+        if (Math.abs(goalX - tiltX) + Math.abs(goalY - tiltY) > .02 && !reduced.matches && !document.hidden) tiltFrame = requestAnimationFrame(tilt);
+        else tiltFrame = 0;
+      }
+      function scheduleTilt() { if (!tiltFrame && !reduced.matches && !document.hidden) tiltFrame = requestAnimationFrame(tilt); }
+      art.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch' || reduced.matches) return;
+        const rect = art.getBoundingClientRect();
+        goalX = (0.5 - (e.clientY - rect.top) / rect.height) * 7;
+        goalY = ((e.clientX - rect.left) / rect.width - .5) * 7;
+        scheduleTilt();
+      });
+      art.addEventListener('pointerleave', () => { goalX = goalY = 0; scheduleTilt(); });
+
+      const opening = document.querySelector('.opening');
+      let introTimeline, introTimeout;
+      const gsapScript = document.getElementById('gsap-cdn');
+      function finishIntro() {
+        clearTimeout(introTimeout);
+        gsapScript.removeEventListener('load', playIntro);
+        gsapScript.removeEventListener('error', finishIntro);
+        if (introTimeline) { introTimeline.kill(); introTimeline = null; }
+        if (window.gsap) gsap.set('.hero-copy, .art, .skills', {clearProps: 'opacity,transform'});
+        root.classList.remove('intro-ready');
+        opening.removeEventListener('click', finishIntro);
+        document.removeEventListener('keydown', skipKey, true);
+      }
+      function skipKey(e) {
+        if (e.key === 'F5' || ['Control', 'Meta', 'Alt', 'Shift', 'AltGraph', 'OS'].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        finishIntro();
+      }
+      function playIntro() {
+        if (!root.classList.contains('intro-ready')) return;
+        if (window.gsap && !reduced.matches) {
+          clearTimeout(introTimeout);
+          introTimeline = gsap.timeline({onComplete: finishIntro});
+          introTimeline.fromTo('.panel', {rotationY: i => i % 2 ? -65 : 65}, {rotationY: 0, duration: 1.15, stagger: .17, ease: 'power2.inOut'}, .15)
+            .fromTo('.name-mask span', {yPercent: 110}, {yPercent: 0, duration: .55, stagger: .22, ease: 'power3.out'}, .75)
+            .to('.opening', {opacity: 0, duration: .4, ease: 'power1.inOut'}, 2.1)
+            .fromTo('.hero-copy, .art, .skills', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .45, stagger: .06, clearProps: 'opacity,transform'}, 2.15);
+        } else finishIntro();
+      }
+      if (root.classList.contains('intro-ready')) {
+        opening.addEventListener('click', finishIntro);
+        document.addEventListener('keydown', skipKey, true);
+        if (window.gsap) playIntro();
+        else {
+          gsapScript.addEventListener('load', playIntro, {once: true});
+          gsapScript.addEventListener('error', finishIntro, {once: true});
+          introTimeout = setTimeout(finishIntro, 3000);
+        }
+      }
+      reduced.addEventListener('change', () => {
+        if (reduced.matches) {
+          finishIntro();
+          if (tiltFrame) cancelAnimationFrame(tiltFrame);
+          tiltFrame = 0;
+          art.style.transform = '';
+          tiltX = tiltY = goalX = goalY = 0;
+        }
+        syncLoop();
+      });
+
+      const palette = document.getElementById('palette');
+      const search = document.getElementById('command-search');
+      const commands = [...palette.querySelectorAll('[data-command]')];
+      const status = document.getElementById('status');
+      let selected = 0, returnFocus, statusTimer;
+      function visibleCommands() { return commands.filter(button => !button.parentElement.hidden); }
+      function selectCommand(index) {
+        const visible = visibleCommands();
+        selected = visible.length ? (index + visible.length) % visible.length : 0;
+        commands.forEach(button => button.classList.toggle('active', button === visible[selected]));
+      }
+      function filterCommands() {
+        const query = search.value.trim().toLowerCase();
+        commands.forEach(button => { button.parentElement.hidden = !button.textContent.toLowerCase().includes(query); });
+        document.getElementById('no-results').hidden = visibleCommands().length > 0;
+        selectCommand(0);
+      }
+      function openPalette() {
+        if (palette.open) return;
+        returnFocus = document.activeElement;
+        search.value = '';
+        filterCommands();
+        palette.showModal();
+        search.focus();
+      }
+      function closePalette() { if (palette.open) palette.close(); }
+      palette.addEventListener('close', () => { if (returnFocus && returnFocus.isConnected) returnFocus.focus(); });
+      document.getElementById('open-commands').addEventListener('click', openPalette);
+      document.getElementById('close-commands').addEventListener('click', closePalette);
+      search.addEventListener('input', filterCommands);
+      function announce(message) {
+        status.textContent = message;
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => { status.textContent = ''; }, 2800);
+      }
+      async function copyEmail(notify = true) {
+        const email = 'pranaygupta585@gmail.com';
+        try {
+          if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(email);
+          if (notify) announce('Email copied');
+          return true;
+        } catch (_) {
+          const field = document.createElement('textarea');
+          field.value = email;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch (_) {}
+          field.remove();
+          if (notify || !copied) announce(copied ? 'Email copied' : 'Email: ' + email);
+          return copied;
+        }
+      }
+      let copyTimer;
+      document.getElementById('copy-email').addEventListener('click', async () => {
+        const feedback = document.getElementById('copy-feedback');
+        if (await copyEmail(false)) {
+          feedback.textContent = 'Copied';
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => { feedback.textContent = ''; }, 1800);
+        }
+      });
+      function runCommand(button) {
+        if (!button) return;
+        closePalette();
+        if (button.dataset.command === 'email') copyEmail();
+        if (button.dataset.command === 'theme') toggleTheme();
+        if (button.dataset.command === 'skills') {
+          const section = document.getElementById('skills');
+          returnFocus = null;
+          section.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth'});
+          section.focus({preventScroll: true});
+        }
+      }
+      commands.forEach(button => button.addEventListener('click', () => runCommand(button)));
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (palette.open) closePalette(); else openPalette();
+          return;
+        }
+        if (!palette.open) return;
+        if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          selectCommand(selected + (e.key === 'ArrowDown' ? 1 : -1));
+          search.focus();
+        }
+        if (e.key === 'Enter' && document.activeElement === search) {
+          e.preventDefault();
+          runCommand(visibleCommands()[selected]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
